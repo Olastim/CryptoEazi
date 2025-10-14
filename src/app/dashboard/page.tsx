@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { ArrowUp, ArrowDown } from 'lucide-react';
 
 export default function DashboardPage() {
   return (
@@ -36,8 +37,12 @@ export default function DashboardPage() {
                 <TableRow>
                   <TableHead>Name</TableHead>
                   <TableHead className="text-right">Price</TableHead>
-                  <TableHead className="hidden sm:table-cell text-right">24h Change</TableHead>
-                  <TableHead className="hidden md:table-cell text-right">Market Cap</TableHead>
+                  <TableHead className="hidden sm:table-cell text-right">
+                    24h Change
+                  </TableHead>
+                  <TableHead className="hidden md:table-cell text-right">
+                    Market Cap
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -45,10 +50,12 @@ export default function DashboardPage() {
                   <TableRow key={crypto.id}>
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <crypto.icon className="w-8 h-8 p-1 bg-muted rounded-full" />
+                        <crypto.icon className="w-8 h-8 p-1.5 bg-secondary text-primary rounded-full" />
                         <div>
                           <div className="font-medium">{crypto.name}</div>
-                          <div className="text-xs text-muted-foreground">{crypto.symbol}</div>
+                          <div className="text-xs text-muted-foreground">
+                            {crypto.symbol}
+                          </div>
                         </div>
                       </div>
                     </TableCell>
@@ -59,14 +66,18 @@ export default function DashboardPage() {
                       <Badge
                         variant="outline"
                         className={cn(
-                          'font-medium',
+                          'font-medium flex items-center justify-end gap-1 w-24',
                           crypto.change24h > 0
-                            ? 'text-green-600 border-green-200'
-                            : 'text-red-600 border-red-200'
+                            ? 'text-green-400 border-green-400/20 bg-green-500/10'
+                            : 'text-red-400 border-red-400/20 bg-red-500/10'
                         )}
                       >
-                        {crypto.change24h > 0 ? '+' : ''}
-                        {crypto.change24h.toFixed(2)}%
+                        {crypto.change24h > 0 ? (
+                          <ArrowUp className="h-3 w-3" />
+                        ) : (
+                          <ArrowDown className="h-3 w-3" />
+                        )}
+                        {Math.abs(crypto.change24h).toFixed(2)}%
                       </Badge>
                     </TableCell>
                     <TableCell className="hidden md:table-cell text-right">

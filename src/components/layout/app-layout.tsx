@@ -28,7 +28,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <SidebarProvider>
-      <Sidebar>
+      <Sidebar collapsible='icon'>
         <SidebarHeader className="group-data-[collapsible=icon]:-ml-1">
           <Link href="/dashboard" className="flex items-center gap-2 font-bold text-lg text-sidebar-foreground">
             <CryptoEaziLogo className="w-8 h-8 text-primary" />

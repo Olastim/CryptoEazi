@@ -54,6 +54,7 @@ export default function PortfolioDistributionChart() {
             outerRadius={100}
             innerRadius={60}
             strokeWidth={2}
+            stroke="var(--background)"
           >
             {chartData.map((entry, index) => (
               <Cell key={`cell-${index}`} fill={chartConfig[entry.symbol.toLowerCase()]?.color} />

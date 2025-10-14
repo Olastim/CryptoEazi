@@ -9,7 +9,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 
 export default function NewsPage() {
   return (
@@ -18,13 +17,13 @@ export default function NewsPage() {
       <main className="flex-1 space-y-4 p-4 md:p-6">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {newsArticles.map((article) => (
-            <Card key={article.id} className="flex flex-col overflow-hidden hover:shadow-lg transition-shadow duration-300">
+            <Card key={article.id} className="flex flex-col overflow-hidden hover:shadow-lg transition-shadow duration-300 bg-secondary/30 hover:bg-secondary/60">
               <CardHeader className="p-0">
                 <div className="relative h-48 w-full">
                   <Image
                     src={article.imageUrl}
                     alt={article.title}
-                    layout="fill"
+                    fill={true}
                     objectFit="cover"
                     data-ai-hint={article.imageHint}
                   />
@@ -32,7 +31,7 @@ export default function NewsPage() {
               </CardHeader>
               <CardContent className="p-6 flex-grow">
                 <CardTitle className="mb-2 text-lg">{article.title}</CardTitle>
-                <CardDescription>{article.summary}</CardDescription>
+                <CardDescription className="text-muted-foreground">{article.summary}</CardDescription>
               </CardContent>
               <CardFooter className="flex justify-between items-center text-xs text-muted-foreground p-6 pt-0">
                 <span>{article.source}</span>

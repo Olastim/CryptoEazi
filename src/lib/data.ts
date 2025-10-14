@@ -83,12 +83,11 @@ export const portfolioAssets: PortfolioAsset[] = [
   },
 ];
 
-const newsImages = {
-  'news-1': PlaceHolderImages.find((img) => img.id === 'news-1')!,
-  'news-2': PlaceHolderImages.find((img) => img.id === 'news-2')!,
-  'news-3': PlaceHolderImages.find((img) => img.id === 'news-3')!,
-  'news-4': PlaceHolderImages.find((img) => img.id === 'news-4')!,
-}
+const newsImages = PlaceHolderImages.reduce((acc, img) => {
+  acc[img.id] = img;
+  return acc;
+}, {} as Record<string, typeof PlaceHolderImages[0]>);
+
 
 export const newsArticles: NewsArticle[] = [
   {

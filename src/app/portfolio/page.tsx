@@ -1,4 +1,4 @@
-import { PlusCircle, TrendingUp, Wallet } from 'lucide-react';
+import { PlusCircle, TrendingUp, Wallet, ArrowUp, ArrowDown } from 'lucide-react';
 import { PageHeader } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import {
@@ -74,7 +74,9 @@ export default function PortfolioPage() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">${totalValue.toLocaleString('en-US')}</div>
-              <p className="text-xs text-muted-foreground">+5.2% from last month</p>
+              <p className="text-xs text-muted-foreground flex items-center gap-1 text-green-400">
+                <ArrowUp className="h-3 w-3" /> +5.2% from last month
+              </p>
             </CardContent>
           </Card>
           <Card>
@@ -83,7 +85,7 @@ export default function PortfolioPage() {
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-600">+$1,832.19</div>
+              <div className="text-2xl font-bold text-green-400">+$1,832.19</div>
               <p className="text-xs text-muted-foreground">Represents a +2.7% change</p>
             </CardContent>
           </Card>
@@ -107,7 +109,7 @@ export default function PortfolioPage() {
                     <TableRow key={asset.id}>
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <asset.icon className="w-8 h-8 p-1 bg-muted rounded-full" />
+                          <asset.icon className="w-8 h-8 p-1.5 bg-secondary text-primary rounded-full" />
                           <div>
                             <div className="font-medium">{asset.name}</div>
                             <div className="text-xs text-muted-foreground">{asset.symbol}</div>

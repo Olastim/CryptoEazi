@@ -24,6 +24,8 @@ import { getPricePrediction, PredictionState } from './actions';
 import { cryptocurrencies } from '@/lib/data';
 import { Bot, Cpu, TrendingUp } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Terminal } from 'lucide-react';
 
 const initialState: PredictionState = {};
 
@@ -126,11 +128,11 @@ export default function PredictPage() {
                   </div>
 
                   <div className="space-y-2">
-                     <div className="flex justify-between items-center text-sm text-muted-foreground">
-                        <span>Confidence Level</span>
+                     <div className="flex justify-between items-center text-sm">
+                        <span className="text-muted-foreground">Confidence Level</span>
                         <span className="font-medium text-foreground">{(state.prediction.confidence * 100).toFixed(0)}%</span>
                      </div>
-                     <Progress value={state.prediction.confidence * 100} className="h-2" />
+                     <Progress value={state.prediction.confidence * 100} className="h-2 [&>div]:bg-primary" />
                   </div>
                   
                   <div>
@@ -144,10 +146,18 @@ export default function PredictPage() {
                   </div>
                 </div>
               ) : (
-                <div className="text-center text-muted-foreground">
+                <div className="text-center text-muted-foreground w-full">
                     <Bot className="mx-auto h-12 w-12" />
                     <p className="mt-2">Waiting for prediction input...</p>
-                    {state.error && <p className="text-destructive text-sm mt-2">{state.error}</p>}
+                    {state.error && (
+                      <Alert variant="destructive" className="mt-4 text-left">
+                        <Terminal className="h-4 w-4" />
+                        <AlertTitle>Prediction Error</AlertTitle>
+                        <AlertDescription>
+                          {state.error}
+                        </AlertDescription>
+                      </Alert>
+                    )}
                 </div>
               )}
             </CardContent>
