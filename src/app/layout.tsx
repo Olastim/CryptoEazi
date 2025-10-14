@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ConditionalLayout } from './conditional-layout';
+import { Web3ModalProvider } from '@/lib/web3-provider';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -19,7 +20,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" style={{ colorScheme: 'dark' }}>
       <body className={`${inter.variable} font-sans antialiased`}>
-        <ConditionalLayout>{children}</ConditionalLayout>
+        <Web3ModalProvider>
+          <ConditionalLayout>{children}</ConditionalLayout>
+        </Web3ModalProvider>
         <Toaster />
       </body>
     </html>

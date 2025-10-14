@@ -1,4 +1,5 @@
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { AccountButton } from "../account-button";
 
 export function PageHeader({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
@@ -9,8 +10,9 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
             </div>
             <h1 className="text-xl md:text-2xl font-semibold tracking-tight">{title}</h1>
         </div>
-        <div>
+        <div className="flex items-center gap-4">
             {children}
+            <AccountButton />
         </div>
     </header>
   );

@@ -1,16 +1,24 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
+import { useWeb3Modal } from '@web3modal/wagmi/react';
+import { useAccount } from 'wagmi';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { ConnectWalletButton } from '../connect-wallet-button';
 
 export function Hero() {
+  const { open } = useWeb3Modal();
+  const { isConnected } = useAccount();
   const router = useRouter();
 
-  const connectWallet = () => {
-    console.log('Connecting wallet...');
-    router.push('/dashboard');
-  };
+  useEffect(() => {
+    if (isConnected) {
+      router.push('/dashboard');
+    }
+  }, [isConnected, router]);
+
 
   const scrollToFeatures = () => {
     document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
@@ -43,13 +51,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
-          <Button
-            onClick={connectWallet}
-            size="lg"
-            className="w-full rounded-full bg-primary px-8 font-semibold text-white shadow-lg shadow-primary/30 transition-all hover:bg-primary/90 hover:shadow-primary/50 sm:w-auto"
-          >
-            Connect Wallet
-          </Button>
+          <ConnectWalletButton />
           <Button
             onClick={scrollToFeatures}
             size="lg"

@@ -1,21 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { CryptoEaziLogo } from '@/components/icons';
-import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
+import { ConnectWalletButton } from '@/components/connect-wallet-button';
 
 export function Header() {
-  const router = useRouter();
-
-  const connectWallet = () => {
-    // Placeholder for wallet connection logic
-    console.log('Connecting wallet...');
-    // On successful connection, redirect to dashboard
-    router.push('/dashboard');
-  };
-
   const navLinks = [
     { name: 'Home', href: '#home' },
     { name: 'Features', href: '#features' },
@@ -45,12 +35,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Button
-          onClick={connectWallet}
-          className="rounded-full bg-primary px-6 font-semibold text-white shadow-lg shadow-primary/30 transition-all hover:bg-primary/90 hover:shadow-primary/50"
-        >
-          Connect Wallet
-        </Button>
+        <ConnectWalletButton />
       </div>
     </motion.header>
   );
