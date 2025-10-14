@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "news-1",
+      "description": "A chart showing cryptocurrency trends",
+      "imageUrl": "https://picsum.photos/seed/crypto1/600/400",
+      "imageHint": "market chart"
+    },
+    {
+      "id": "news-2",
+      "description": "Illustration of digital currency",
+      "imageUrl": "https://picsum.photos/seed/crypto2/600/400",
+      "imageHint": "digital currency"
+    },
+    {
+      "id": "news-3",
+      "description": "A network of interconnected nodes representing a blockchain",
+      "imageUrl": "https://picsum.photos/seed/crypto3/600/400",
+      "imageHint": "blockchain network"
+    },
+    {
+      "id": "news-4",
+      "description": "A person looking at crypto charts on a screen",
+      "imageUrl": "https://picsum.photos/seed/crypto4/600/400",
+      "imageHint": "crypto trading"
+    }
+  ]
 }
