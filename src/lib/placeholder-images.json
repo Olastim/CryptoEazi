@@ -23,6 +23,12 @@
       "description": "A person looking at crypto charts on a screen",
       "imageUrl": "https://picsum.photos/seed/crypto4/600/400",
       "imageHint": "crypto trading"
+    },
+    {
+      "id": "hero-image",
+      "description": "A futuristic user interface showing cryptocurrency data",
+      "imageUrl": "https://picsum.photos/seed/hero/600/400",
+      "imageHint": "crypto dashboard"
     }
   ]
 }
