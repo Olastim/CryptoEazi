@@ -26,11 +26,16 @@ const navItems = [
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
+  // Do not render layout for the landing page
+  if (pathname === '/') {
+    return <>{children}</>;
+  }
+
   return (
     <SidebarProvider>
       <Sidebar collapsible='icon'>
         <SidebarHeader className="group-data-[collapsible=icon]:-ml-1">
-          <Link href="/dashboard" className="flex items-center gap-2 font-bold text-lg text-sidebar-foreground">
+          <Link href="/" className="flex items-center gap-2 font-bold text-lg text-sidebar-foreground">
             <CryptoEaziLogo className="w-8 h-8 text-primary" />
             <span className="group-data-[collapsible=icon]:hidden">CryptoEazi</span>
           </Link>

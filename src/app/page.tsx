@@ -1,5 +1,19 @@
-import { redirect } from 'next/navigation';
+'use client';
 
-export default function Home() {
-  redirect('/dashboard');
+import { Header } from '@/components/landing/header';
+import { Hero } from '@/components/landing/hero';
+import { Features } from '@/components/landing/features';
+import { Footer } from '@/components/landing/footer';
+
+export default function LandingPage() {
+  return (
+    <div className="flex flex-col min-h-screen bg-[#0b1120] text-gray-100 font-sans">
+      <Header />
+      <main className="flex-1">
+        <Hero />
+        <Features />
+      </main>
+      <Footer />
+    </div>
+  );
 }
