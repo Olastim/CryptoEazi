@@ -4,9 +4,6 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { ConnectWalletButton } from '@/components/connect-wallet-button';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-image');
 
 export function Hero() {
   const scrollToFeatures = () => {
@@ -59,17 +56,15 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="relative"
           >
-            {heroImage && (
-              <Image
-                src={heroImage.imageUrl}
-                alt="CryptoEazi Dashboard"
-                width={600}
-                height={400}
-                className="rounded-[50px] shadow-2xl shadow-primary/20"
-                data-ai-hint={heroImage.imageHint}
-                priority
-              />
-            )}
+            <Image
+              src="/Akito Yamada.jpeg"
+              alt="CryptoEazi Dashboard"
+              width={600}
+              height={400}
+              className="rounded-[50px] shadow-2xl shadow-primary/20"
+              data-ai-hint="crypto user"
+              priority
+            />
             <div className="absolute -bottom-8 -right-8 h-48 w-48 rounded-full bg-accent/20 blur-3xl"></div>
           </motion.div>
         </div>
