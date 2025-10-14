@@ -63,8 +63,8 @@ export function Hero() {
               <Image
                 src={heroImage.imageUrl}
                 alt="CryptoEazi Dashboard"
-                width={1200}
-                height={800}
+                width={800}
+                height={600}
                 className="rounded-xl shadow-2xl shadow-primary/20"
                 data-ai-hint={heroImage.imageHint}
                 priority
