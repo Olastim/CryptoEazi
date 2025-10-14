@@ -3,27 +3,12 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-import { useWeb3Modal } from '@web3modal/wagmi/react';
-import { useAccount } from 'wagmi';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import { ConnectWalletButton } from '../connect-wallet-button';
+import { ConnectWalletButton } from '@/components/connect-wallet-button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-image');
 
 export function Hero() {
-  const { open } = useWeb3Modal();
-  const { isConnected } = useAccount();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (isConnected) {
-      router.push('/dashboard');
-    }
-  }, [isConnected, router]);
-
-
   const scrollToFeatures = () => {
     document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -78,10 +63,11 @@ export function Hero() {
               <Image
                 src={heroImage.imageUrl}
                 alt="CryptoEazi Dashboard"
-                width={600}
-                height={400}
+                width={1200}
+                height={800}
                 className="rounded-xl shadow-2xl shadow-primary/20"
                 data-ai-hint={heroImage.imageHint}
+                priority
               />
             )}
             <div className="absolute -bottom-8 -right-8 h-48 w-48 rounded-full bg-accent/20 blur-3xl"></div>

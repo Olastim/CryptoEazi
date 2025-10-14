@@ -27,7 +27,7 @@
     {
       "id": "hero-image",
       "description": "A futuristic user interface showing cryptocurrency data",
-      "imageUrl": "https://picsum.photos/seed/hero/600/400",
+      "imageUrl": "/images/hero-crypto-dashboard.png",
       "imageHint": "crypto dashboard"
     }
   ]
