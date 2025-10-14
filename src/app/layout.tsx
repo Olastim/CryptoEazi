@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
-import { AppLayout } from '@/components/layout/app-layout';
 import { Toaster } from '@/components/ui/toaster';
-import { usePathname } from 'next/navigation';
+import { ConditionalLayout } from './conditional-layout';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -11,14 +10,6 @@ export const metadata: Metadata = {
   title: 'CryptoEazi',
   description: 'Track, manage, and predict cryptocurrency prices with ease.',
 };
-
-function ConditionalLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  if (pathname === '/') {
-    return <>{children}</>;
-  }
-  return <AppLayout>{children}</AppLayout>;
-}
 
 export default function RootLayout({
   children,
