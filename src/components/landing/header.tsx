@@ -9,6 +9,7 @@ export function Header() {
   const navLinks = [
     { name: 'Home', href: '#home' },
     { name: 'Features', href: '#features' },
+    { name: 'FAQ', href: '#faq' },
   ];
 
   return (
