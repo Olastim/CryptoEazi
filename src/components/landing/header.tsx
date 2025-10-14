@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { CryptoEaziLogo } from '@/components/icons';
 import { motion } from 'framer-motion';
 import { ConnectWalletButton } from '@/components/connect-wallet-button';
+import Image from 'next/image';
 
 export function Header() {
   const navLinks = [
@@ -21,7 +21,13 @@ export function Header() {
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2">
-          <CryptoEaziLogo className="h-8 w-8 text-primary" />
+          <Image
+            src="/image_2025-10-14_190000158.png"
+            alt="CryptoEazi Logo"
+            width={32}
+            height={32}
+            className="h-8 w-8"
+          />
           <span className="text-xl font-bold">CryptoEazi</span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">

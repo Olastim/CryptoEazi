@@ -14,7 +14,7 @@ import {
   SidebarMenuButton,
   SidebarInset,
 } from '@/components/ui/sidebar';
-import { CryptoEaziLogo } from '@/components/icons';
+import Image from 'next/image';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, tooltip: 'Dashboard' },
@@ -36,7 +36,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <Sidebar collapsible='icon'>
         <SidebarHeader className="group-data-[collapsible=icon]:-ml-1">
           <Link href="/" className="flex items-center gap-2 font-bold text-lg text-sidebar-foreground">
-            <CryptoEaziLogo className="w-8 h-8 text-primary" />
+            <Image
+                src="/image_2025-10-14_190000158.png"
+                alt="CryptoEazi Logo"
+                width={32}
+                height={32}
+                className="h-8 w-8"
+            />
             <span className="group-data-[collapsible=icon]:hidden">CryptoEazi</span>
           </Link>
         </SidebarHeader>
