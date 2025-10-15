@@ -7,11 +7,19 @@ import Image from 'next/image';
 
 export function Header() {
   const navLinks = [
-    { name: 'Dashboard', href: '/dashboard' },
-    { name: 'Portfolio', href: '/portfolio' },
-    { name: 'News', href: '/news' },
-    { name: 'AI Predict', href: '/predict' },
+    { name: 'Home', href: '#home' },
+    { name: 'Features', href: '#features' },
+    { name: 'FAQ', href: '#faq' },
   ];
+
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    if (href === '#home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <motion.header
@@ -37,6 +45,7 @@ export function Header() {
             <Link
               key={link.name}
               href={link.href}
+              onClick={(e) => scrollToSection(e, link.href)}
               className="text-sm font-medium text-gray-300 transition-colors hover:text-white"
             >
               {link.name}
