@@ -7,9 +7,10 @@ import Image from 'next/image';
 
 export function Header() {
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Features', href: '#features' },
-    { name: 'FAQ', href: '#faq' },
+    { name: 'Dashboard', href: '/dashboard' },
+    { name: 'Portfolio', href: '/portfolio' },
+    { name: 'News', href: '/news' },
+    { name: 'AI Predict', href: '/predict' },
   ];
 
   return (
