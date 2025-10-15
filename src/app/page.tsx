@@ -8,7 +8,7 @@ import { Footer } from '@/components/landing/footer';
 
 export default function LandingPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#0b1120] text-gray-100 font-sans">
+    <div className="flex flex-col min-h-screen bg-background text-foreground font-sans">
       <Header />
       <main className="flex-1">
         <Hero />

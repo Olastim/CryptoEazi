@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ConnectWalletButton } from '@/components/connect-wallet-button';
 import Image from 'next/image';
+import { ThemeToggle } from '../theme-toggle';
 
 export function Header() {
   const navLinks = [
@@ -27,7 +28,7 @@ export function Header() {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="sticky top-0 z-50 w-full bg-[#0b1120]/80 backdrop-blur-md"
+      className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md"
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2">
@@ -46,13 +47,16 @@ export function Header() {
               key={link.name}
               href={link.href}
               onClick={(e) => scrollToSection(e, link.href)}
-              className="text-sm font-medium text-gray-300 transition-colors hover:text-white"
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.name}
             </Link>
           ))}
         </nav>
-        <ConnectWalletButton />
+        <div className='flex items-center gap-2'>
+          <ConnectWalletButton />
+          <ThemeToggle />
+        </div>
       </div>
     </motion.header>
   );

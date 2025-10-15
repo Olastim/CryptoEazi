@@ -4,6 +4,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ConditionalLayout } from './conditional-layout';
 import { Web3ModalProvider } from '@/lib/web3-provider';
+import { ThemeProvider } from '@/components/theme-provider';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -18,12 +19,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" style={{ colorScheme: 'dark' }}>
+    <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} font-sans antialiased`}>
-        <Web3ModalProvider>
-          <ConditionalLayout>{children}</ConditionalLayout>
-        </Web3ModalProvider>
-        <Toaster />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Web3ModalProvider>
+            <ConditionalLayout>{children}</ConditionalLayout>
+          </Web3ModalProvider>
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );

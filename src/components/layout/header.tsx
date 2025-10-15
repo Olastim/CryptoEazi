@@ -1,5 +1,6 @@
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { AccountButton } from "../account-button";
+import { ThemeToggle } from "../theme-toggle";
 
 export function PageHeader({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
         </div>
         <div className="flex items-center gap-4">
             {children}
+            <ThemeToggle />
             <AccountButton />
         </div>
     </header>
