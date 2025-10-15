@@ -5,6 +5,7 @@ import { Hero } from '@/components/landing/hero';
 import { Features } from '@/components/landing/features';
 import { FAQ } from '@/components/landing/faq';
 import { Footer } from '@/components/landing/footer';
+import FollowPopup from '@/components/landing/follow-popup';
 
 export default function LandingPage() {
   return (
@@ -16,6 +17,7 @@ export default function LandingPage() {
         <FAQ />
       </main>
       <Footer />
+      <FollowPopup />
     </div>
   );
 }
