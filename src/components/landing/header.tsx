@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ConnectWalletButton } from '@/components/connect-wallet-button';
 import Image from 'next/image';
-import { ThemeToggle } from '../theme-toggle';
 
 export function Header() {
   const navLinks = [
@@ -53,10 +52,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className='flex items-center gap-2'>
-          <ConnectWalletButton />
-          <ThemeToggle />
-        </div>
+        <ConnectWalletButton />
       </div>
     </motion.header>
   );

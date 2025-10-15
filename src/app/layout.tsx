@@ -4,7 +4,6 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ConditionalLayout } from './conditional-layout';
 import { Web3ModalProvider } from '@/lib/web3-provider';
-import { ThemeProvider } from '@/components/theme-provider';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -21,17 +20,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} font-sans antialiased`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
-        >
           <Web3ModalProvider>
             <ConditionalLayout>{children}</ConditionalLayout>
           </Web3ModalProvider>
           <Toaster />
-        </ThemeProvider>
       </body>
     </html>
   );
